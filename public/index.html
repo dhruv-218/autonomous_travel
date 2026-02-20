@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARIA — Autonomous Travel Concierge</title>
+  <meta name="description" content="AI-powered travel chatbot that autonomously searches and books flights & hotels based on your preferences.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-container">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">✈</div>
+        <div>
+          <h1 class="brand-name">ARIA</h1>
+          <p class="brand-tagline">Travel Concierge</p>
+        </div>
+      </div>
+
+      <div class="trip-summary" id="tripSummary">
+        <h3 class="sidebar-section-title">Your Trip</h3>
+        <div class="trip-empty" id="tripEmpty">
+          <div class="trip-empty-icon">🗺️</div>
+          <p>Your itinerary will appear here as we plan your trip.</p>
+        </div>
+        <div class="trip-details hidden" id="tripDetails"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span id="statusText">AI Ready</span>
+        </div>
+        <button class="new-trip-btn" id="newTripBtn" title="Start a new trip">
+          <span>+ New Trip</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ── Main Chat Area ── -->
+    <main class="chat-area">
+      <!-- Header -->
+      <header class="chat-header">
+        <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">☰</button>
+        <div class="header-center">
+          <span class="header-title">Autonomous Travel Concierge</span>
+          <span class="header-mode-badge" id="modeBadge">🤖 Demo Mode</span>
+        </div>
+        <div class="header-actions">
+          <div class="api-status-mini" id="apiStatus" title="API Status">
+            <span class="dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Chat Feed -->
+      <div class="chat-feed" id="chatFeed">
+        <!-- Messages injected by JS -->
+      </div>
+
+      <!-- Input Area -->
+      <div class="chat-input-area">
+        <div class="quick-suggestions" id="quickSuggestions">
+          <button class="suggestion-chip" data-msg="I want to fly from New York to Paris for 2 people next month">✈️ NYC → Paris</button>
+          <button class="suggestion-chip" data-msg="Find me business class flights to Tokyo in March">🇯🇵 Tokyo Business</button>
+          <button class="suggestion-chip" data-msg="I need a luxury hotel in Dubai for 5 nights">🏨 Dubai Luxury</button>
+          <button class="suggestion-chip" data-msg="Plan a week-long trip to Bali with flights and hotels">🌴 Bali Escape</button>
+        </div>
+        <div class="input-row">
+          <div class="input-wrapper">
+            <textarea
+              id="messageInput"
+              placeholder="Tell ARIA where you want to go..."
+              rows="1"
+              autocomplete="off"
+            ></textarea>
+          </div>
+          <button class="send-btn" id="sendBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-overlay hidden" id="bookingModal">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 id="modalTitle">Confirm Booking</h2>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="btn-cancel" id="modalCancel">Cancel</button>
+        <button class="btn-confirm" id="modalConfirm">
+          <span>Confirm Booking</span>
+          <span class="btn-icon">🔒</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Confetti Toast -->
+  <div class="toast hidden" id="toast">
+    <span id="toastMsg">✅ Booking Confirmed!</span>
+  </div>
+
+  <script src="js/cards.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>
